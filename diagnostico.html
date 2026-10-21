@@ -8,6 +8,16 @@
     <title>Auditoría de Embudo Comercial | Proyecto X</title>
     <meta name="description" content="Detectá los cuellos de botella exactos de tu embudo de ventas en 2 minutos con el autodiagnóstico express de Proyecto X.">
     
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-5HQ0HYH4H7"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-5HQ0HYH4H7');
+    </script>
+    
     <!-- Mercury Site Tracking Snippet -->
     <script 
       src="https://mercury-two-gamma.vercel.app/tracker.js" 
@@ -432,6 +442,14 @@
             const email = document.getElementById('diag-email').value;
             const phone = document.getElementById('diag-phone').value;
             const problem = document.getElementById('problem-name').innerText;
+
+            // Rastrear evento en Google Analytics
+            if (typeof gtag === 'function') {
+                gtag('event', 'generate_lead', {
+                    event_category: 'Diagnostic',
+                    event_label: problem
+                });
+            }
 
             // Rastrear evento en Mercury
             if (window.mercury) {

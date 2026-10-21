@@ -8,6 +8,16 @@
     <title>¡Mensaje Recibido! | Proyecto X</title>
     <meta name="description" content="Gracias por contactar a Proyecto X. Recibimos tu consulta y nos pondremos en contacto en breve para coordinar tu diagnóstico estratégico.">
     
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-5HQ0HYH4H7"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-5HQ0HYH4H7');
+    </script>
+    
     <!-- Mercury Site Tracking Snippet -->
     <script 
       src="https://mercury-two-gamma.vercel.app/tracker.js" 
@@ -178,9 +188,20 @@
         &copy; 2026 Proyecto X &bull; Acciones digitales que transforman negocios reales
     </footer>
 
-    <!-- Rastrear conversión en Mercury si está disponible -->
+    <!-- Rastrear conversión en Google Analytics y Mercury si está disponible -->
     <script>
         document.addEventListener('DOMContentLoaded', function() {
+            // Conversión en Google Analytics (Lead completado)
+            if (typeof gtag === 'function') {
+                gtag('event', 'conversion', {
+                    send_to: 'G-5HQ0HYH4H7'
+                });
+                gtag('event', 'generate_lead', {
+                    submissionGuid: new URLSearchParams(window.location.search).get('submissionGuid') || null
+                });
+            }
+
+            // Mercury
             if (window.mercury && window.mercury.track) {
                 window.mercury.track('formulario_contacto_completado', {
                     submissionGuid: new URLSearchParams(window.location.search).get('submissionGuid') || null

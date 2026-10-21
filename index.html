@@ -8,6 +8,16 @@
     <title>Proyecto X | Soluciones Digitales y Crecimiento Estratégico para PyMEs</title>
     <meta name="description" content="Aceleramos el crecimiento y ordenamos las operaciones de PyMEs con tecnología simple, automatización, CRM y adquisición de alto impacto.">
     
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-5HQ0HYH4H7"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-5HQ0HYH4H7');
+    </script>
+    
     <!-- Mercury Site Tracking Snippet -->
     <script 
       src="https://mercury-two-gamma.vercel.app/tracker.js" 
@@ -1051,6 +1061,14 @@
             const email = document.getElementById('contact-email').value;
             const phone = document.getElementById('contact-phone').value;
             const desc = document.getElementById('contact-desc').value;
+
+            // Rastrear evento en Google Analytics
+            if (typeof gtag === 'function') {
+                gtag('event', 'generate_lead', {
+                    event_category: 'Contact',
+                    event_label: desc
+                });
+            }
 
             // Rastrear evento en Mercury
             if (window.mercury) {
