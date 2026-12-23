@@ -18,10 +18,10 @@
       gtag('config', 'G-5HQ0HYH4H7');
     </script>
     
-    <!-- Mercury Site Tracking Snippet -->
+    <!-- ingeniOS Site Tracking Snippet -->
     <script 
-      src="https://mercury-two-gamma.vercel.app/tracker.js" 
-      data-tenant="mi-organizacion" 
+      src="https://px.ingenios.tech/tracker.js" 
+      data-tenant="px" 
       async>
     </script>
     
@@ -1070,10 +1070,10 @@
                 });
             }
 
-            // Rastrear evento en Mercury
-            if (window.mercury) {
-                if (window.mercury.identify) window.mercury.identify(email, { name: name, phone: phone });
-                if (window.mercury.track) window.mercury.track('lead_contacto_enviado', { interes: desc });
+            // Rastrear evento en ingeniOS
+            if (window.ingenios) {
+                if (window.ingenios.identify) window.ingenios.identify(email, { firstName: name, name: name, phone: phone });
+                if (window.ingenios.track) window.ingenios.track('lead_contacto_enviado', { interes: desc });
             }
 
             const msg = encodeURIComponent(`Hola Proyecto X! Soy ${name} (${email}, Tel: ${phone}). Quisiera agendar un diagnóstico estratégico. Detalle: ${desc}`);

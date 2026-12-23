@@ -18,10 +18,10 @@
       gtag('config', 'G-5HQ0HYH4H7');
     </script>
     
-    <!-- Mercury Site Tracking Snippet -->
+    <!-- ingeniOS Site Tracking Snippet -->
     <script 
-      src="https://mercury-two-gamma.vercel.app/tracker.js" 
-      data-tenant="mi-organizacion" 
+      src="https://px.ingenios.tech/tracker.js" 
+      data-tenant="px" 
       async>
     </script>
     
@@ -188,7 +188,7 @@
         &copy; 2026 Proyecto X &bull; Acciones digitales que transforman negocios reales
     </footer>
 
-    <!-- Rastrear conversión en Google Analytics y Mercury si está disponible -->
+    <!-- Rastrear conversión en Google Analytics y ingeniOS si está disponible -->
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             // Conversión en Google Analytics (Lead completado)
@@ -201,9 +201,9 @@
                 });
             }
 
-            // Mercury
-            if (window.mercury && window.mercury.track) {
-                window.mercury.track('formulario_contacto_completado', {
+            // ingeniOS
+            if (window.ingenios && window.ingenios.track) {
+                window.ingenios.track('formulario_contacto_completado', {
                     submissionGuid: new URLSearchParams(window.location.search).get('submissionGuid') || null
                 });
             }
